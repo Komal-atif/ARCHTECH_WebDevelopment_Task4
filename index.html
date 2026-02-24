@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectHub - Social Network</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader"></div>
+        <p>ConnectHub</p>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <h1 class="logo">ConnectHub</h1>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search people, posts..." id="searchInput">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+            </div>
+            <div class="nav-center">
+                <a href="#" class="nav-link active" onclick="showFeed('home')"><i class="fas fa-home"></i></a>
+                <a href="#" class="nav-link" onclick="showFeed('friends')"><i class="fas fa-users"></i></a>
+                <a href="#" class="nav-link" onclick="openMediaUpload('video')"><i class="fas fa-video"></i></a>
+                <a href="#" class="nav-link" id="notificationBell" onclick="toggleNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notificationBadge">0</span>
+                </a>
+            </div>
+            <div class="nav-right">
+                <div class="profile-dropdown">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=1877f2&color=fff&size=40" alt="Profile" class="profile-pic" id="profilePic">
+                    <span>John Doe <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="#" onclick="showProfile()"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" onclick="openSettings()"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#" onclick="openPrivacySettings()"><i class="fas fa-lock"></i> Privacy</a>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="left-sidebar" id="leftSidebar">
+                <div class="profile-summary" onclick="showProfile()">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=1877f2&color=fff&size=100" alt="Profile" class="profile-large">
+                    <h3>John Doe</h3>
+                    <p class="username">@johndoe</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-value" id="postCount">0</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="followerCount">0</span>
+                            <span class="stat-label">Followers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="followingCount">0</span>
+                            <span class="stat-label">Following</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-items">
+                    <a href="#" class="menu-item" onclick="showFeed('home')">
+                        <i class="fas fa-newspaper"></i> News Feed
+                    </a>
+                    <a href="#" class="menu-item" onclick="showMessages()">
+                        <i class="fas fa-comment"></i> Messages 
+                        <span class="badge" id="messageBadge">0</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="showEvents()">
+                        <i class="fas fa-calendar"></i> Events
+                    </a>
+                    <a href="#" class="menu-item" onclick="showSaved()">
+                        <i class="fas fa-bookmark"></i> Saved
+                    </a>
+                    <a href="#" class="menu-item" onclick="showFriendRequests()">
+                        <i class="fas fa-users-cog"></i> Friend Requests 
+                        <span class="badge" id="requestBadge">0</span>
+                    </a>
+                </div>
+
+                <div class="trending">
+                    <h4>Trending Today</h4>
+                    <div class="trend-item" onclick="searchTrend('#Technology')">
+                        <span class="trend-category">Technology</span>
+                        <span class="trend-name">#AIRevolution</span>
+                        <span class="trend-posts">12.5K posts</span>
+                    </div>
+                    <div class="trend-item" onclick="searchTrend('#Sports')">
+                        <span class="trend-category">Sports</span>
+                        <span class="trend-name">#WorldCup2026</span>
+                        <span class="trend-posts">45.2K posts</span>
+                    </div>
+                    <div class="trend-item" onclick="searchTrend('#Music')">
+                        <span class="trend-category">Music</span>
+                        <span class="trend-name">#NewAlbum</span>
+                        <span class="trend-posts">8.7K posts</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Feed -->
+            <main class="feed" id="mainFeed">
+                <!-- Create Post -->
+                <div class="create-post" id="createPostSection">
+                    <div class="post-input">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=1877f2&color=fff&size=40" alt="Profile" class="profile-pic">
+                        <input type="text" placeholder="What's on your mind, John?" id="postContent">
+                    </div>
+                    <div class="post-actions">
+                        <button class="post-action-btn" onclick="openMediaUpload('image')">
+                            <i class="fas fa-image"></i> Photo
+                        </button>
+                        <button class="post-action-btn" onclick="openMediaUpload('video')">
+                            <i class="fas fa-video"></i> Video
+                        </button>
+                        <button class="post-action-btn" onclick="openMediaUpload('file')">
+                            <i class="fas fa-file"></i> File
+                        </button>
+                        <button class="post-submit-btn" onclick="createPost()">Post</button>
+                    </div>
+                </div>
+
+                <!-- Posts Feed -->
+                <div id="postsContainer" class="posts-container">
+                    <!-- Posts will be dynamically added here -->
+                </div>
+
+                <!-- Loading More Posts -->
+                <div class="loading-more" id="loadingMore" style="display: none;">
+                    <div class="loader-small"></div>
+                    <span>Loading more posts...</span>
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="right-sidebar" id="rightSidebar">
+                <div class="suggestions">
+                    <h4>Friend Suggestions</h4>
+                    <div id="suggestionsList">
+                        <!-- Suggestions will be dynamically added here -->
+                    </div>
+                </div>
+
+                <div class="friend-requests" id="friendRequestsSection">
+                    <h4>Friend Requests <span class="badge" id="friendRequestBadge">0</span></h4>
+                    <div id="friendRequestsList">
+                        <!-- Friend requests will be dynamically added here -->
+                    </div>
+                </div>
+
+                <div class="online-friends">
+                    <h4>Online Friends</h4>
+                    <div id="onlineFriendsList">
+                        <!-- Online friends will be dynamically added here -->
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Media Upload Modal -->
+    <div id="mediaModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Upload Media</h3>
+            <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Drag and drop or click to upload</p>
+                <p class="upload-hint">Supported: Images, Videos, Documents</p>
+                <input type="file" id="fileInput" style="display: none;" onchange="handleFileSelect(event)" accept="image/*,video/*,.*">
+            </div>
+            <div class="upload-preview" id="uploadPreview"></div>
+            <div class="upload-progress" id="uploadProgress" style="display: none;">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <button class="upload-btn" onclick="uploadMedia()" id="uploadBtn">Upload</button>
+        </div>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div id="notificationsPanel" class="notifications-panel">
+        <div class="notifications-header">
+            <h3>Notifications</h3>
+            <span class="mark-read" onclick="markAllRead()">Mark all as read</span>
+        </div>
+        <div class="notifications-list" id="notificationsList">
+            <!-- Notifications will appear here -->
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content profile-modal">
+            <span class="close" onclick="closeProfileModal()">&times;</span>
+            <div class="profile-header">
+                <img src="https://ui-avatars.com/api/?name=John+Doe&background=1877f2&color=fff&size=150" alt="Profile" class="profile-cover-img">
+                <div class="profile-info">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=1877f2&color=fff&size=120" alt="Profile" class="profile-modal-pic">
+                    <h2>John Doe</h2>
+                    <p class="profile-bio">Digital Creator | Tech Enthusiast | Traveler</p>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="modalPostCount">0</span>
+                            <span>Posts</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="modalFollowerCount">0</span>
+                            <span>Followers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="modalFollowingCount">0</span>
+                            <span>Following</span>
+                        </div>
+                    </div>
+                    <button class="edit-profile-btn" onclick="editProfile()">Edit Profile</button>
+                </div>
+            </div>
+            <div class="profile-tabs">
+                <button class="tab-btn active" onclick="showProfileTab('posts')">Posts</button>
+                <button class="tab-btn" onclick="showProfileTab('photos')">Photos</button>
+                <button class="tab-btn" onclick="showProfileTab('friends')">Friends</button>
+            </div>
+            <div class="profile-content" id="profileContent">
+                <!-- Profile content will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content settings-modal">
+            <span class="close" onclick="closeSettings()">&times;</span>
+            <h2>Settings</h2>
+            <div class="settings-tabs">
+                <button class="settings-tab active" onclick="showSettingsTab('account')">Account</button>
+                <button class="settings-tab" onclick="showSettingsTab('privacy')">Privacy</button>
+                <button class="settings-tab" onclick="showSettingsTab('notifications')">Notifications</button>
+            </div>
+            <div class="settings-content" id="settingsContent">
+                <!-- Settings content will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
